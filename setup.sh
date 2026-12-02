@@ -4,7 +4,7 @@ set -eu
 DATA="$HOME/workshop-data"
 ANSWERS="$HOME/.workshop"
 rm -rf "$DATA" "$ANSWERS"
-mkdir -p "$ANSWERS"
+mkdir -p "$ANSWERS" "$DATA"
 
 touch "$ANSWERS/answer{1..5}.txt"
 
