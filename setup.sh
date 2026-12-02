@@ -32,6 +32,6 @@ ls "$DATA/logs" | wc -l >> "$ANSWERS/answer2.txt"
 
 # question 4 - moving files
 
-mkdir -p "$DATA/{wrong,right}_dir"
+mkdir -p $DATA/{wrong,right}_dir
 touch "$DATA/wrong_dir/right.txt"
 
