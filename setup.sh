@@ -14,7 +14,7 @@ word=$(awk 'length($1) <= 6' /usr/share/dict/words | \
 	grep -v "'" | \
 	shuf -n 1)
 
-printf "%s" "$word" | tee "$DATA/message.txt" "$ANSWERS/answer1.txt"
+printf "%s" "$word" | tee "$DATA/message.txt" "$ANSWERS/answer1.txt" > /dev/null
 
 
 # question 2 - number of files
