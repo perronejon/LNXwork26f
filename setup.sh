@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+
+set -eu
+DATA="$HOME/workshop-data"
+ANSWERS="$HOME/.workshop"
+rm -rf "$DATA" "$ANSWERS"
+mkdir -p "$ANSWERS"
+
+touch "$ANSWERS/answer{1..5}.txt"
+
+# question 1 - word in file
+
+awk 'length($1) <= 6' /usr/share/dict/words | \
+	grep -v "'" | \
+	shuf -n 1 | \
+	tee "$DATA/message.txt" "$ANSWERS/answer1.txt"
+
+
+# question 2 - number of files
+
+mkdir -p "$DATA/logs"
+
+N=$((RANDOM % 20 + 10))
+
+for i in $(seq i $N)
+do
+	touch "$DATA/logs/item$i.log"
+done
+
+ls "$DATA/logs" | wc -l >> "$ANSWER/answer2.txt"
+
+# question 4 - moving files
+
+mkdir -p "$DATA/{wrong,right}_dir"
+touch "$DATA/wrong_dir/right.txt"
+
