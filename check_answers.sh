@@ -28,10 +28,10 @@ user_ans_file="$USER_ANS/answer$n.txt"
 
 if diff -q "$user_ans_file" "$ans_file"
 then
-	echo "$n correct answer!"
+	echo "answer$n.txt contains the correct answer!"
 else
-	echo "incorrect, make sure the output"
-	echo "of the command you run matches"
-	echo "what is in the answer file you"
-	echo "provided in $USER_ANS"
+	echo "answer$n.txt is incorrect"
+	echo "make sure the output of the cmd"
+	echo "command you run matches"
+	echo "$USER_ANS/answer$n.txt"
 fi
