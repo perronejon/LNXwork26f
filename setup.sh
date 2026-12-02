@@ -22,7 +22,7 @@ mkdir -p "$DATA/logs"
 
 N=$((RANDOM % 20 + 10))
 
-for i in $(seq i $N)
+for i in $(seq $i $N)
 do
 	touch "$DATA/logs/item$i.log"
 done
