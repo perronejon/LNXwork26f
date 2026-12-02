@@ -17,8 +17,19 @@ word=$(awk 'length($1) <= 6' /usr/share/dict/words | \
 
 echo "$word" | tee "$DATA/message.txt" "$ANSWERS/answer1.txt" > /dev/null
 
+# question 2 - first and last word
 
-# question 2 - number of files
+
+N=$((RANDOM % 40 + 10))
+words=$(awk 'length($1) <= 6' /usr/share/dict/words | \
+	grep -v "'" | \
+	shuf -n $N)
+
+echo "$words" | tee "$DATA/message.txt" "$ANSWERS/answer1.txt" > /dev/null
+head -1 > "$ANSWERS/answer2.txt"
+tail -1 >> "$ANSWERS/answer2.txt"
+
+# question 3 - number of files
 
 mkdir -p "$DATA/logs"
 
@@ -29,7 +40,7 @@ do
 	touch "$DATA/logs/item$i.log"
 done
 
-ls "$DATA/logs" | wc -l >> "$ANSWERS/answer2.txt"
+ls "$DATA/logs" | wc -l >> "$ANSWERS/answer3.txt"
 
 # question 4 - moving files
 

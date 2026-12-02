@@ -12,6 +12,7 @@ usage()
 
 ANSWERS="$HOME/.workshop"
 USER_ANS="$HOME/answers"
+DATA="$HOME/workshop-data"
 
 if [[ ! -d "$ANSWERS" ]]
 then
@@ -19,6 +20,17 @@ then
 fi
 
 n=$1
+
+if [[ "$n" -eq 4 ]]
+then
+	if [[ -f "$DATA/right_dir/right.txt" ]]
+	then
+		echo "moved the file to the right directory!"
+	else
+		echo "try using ls and mv to get the file"
+		echo "in the right directory location."
+	fi
+fi
 
 ans_file="$ANSWERS/answer$n.txt"
 user_ans_file="$USER_ANS/answer$n.txt"
