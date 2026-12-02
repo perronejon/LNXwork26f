@@ -3,8 +3,9 @@
 set -eu
 DATA="$HOME/workshop-data"
 ANSWERS="$HOME/.workshop"
+USER_ANS="$HOME/answers"
 rm -rf "$DATA" "$ANSWERS"
-mkdir -p "$ANSWERS" "$DATA"
+mkdir -p "$ANSWERS" "$DATA" "$USER_ANS"
 
 touch $ANSWERS/answer{1..5}.txt
 
