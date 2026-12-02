@@ -21,7 +21,7 @@ fi
 
 n=$1
 
-if [[ "$n" -eq 4 ]]
+if [[ $n == 4 ]]
 then
 	if [[ -f "$DATA/right_dir/right.txt" ]]
 	then
