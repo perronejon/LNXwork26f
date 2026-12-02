@@ -28,7 +28,7 @@ do
 	touch "$DATA/logs/item$i.log"
 done
 
-ls "$DATA/logs" | wc -l >> "$ANSWER/answer2.txt"
+ls "$DATA/logs" | wc -l >> "$ANSWERS/answer2.txt"
 
 # question 4 - moving files
 
