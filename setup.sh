@@ -6,7 +6,7 @@ ANSWERS="$HOME/.workshop"
 rm -rf "$DATA" "$ANSWERS"
 mkdir -p "$ANSWERS" "$DATA"
 
-touch "$ANSWERS/answer{1..5}.txt"
+touch $ANSWERS/answer{1..5}.txt
 
 # question 1 - word in file
 
