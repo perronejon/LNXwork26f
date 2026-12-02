@@ -25,9 +25,9 @@ words=$(awk 'length($1) <= 6' /usr/share/dict/words | \
 	grep -v "'" | \
 	shuf -n $N)
 
-echo "$words" | tee "$DATA/message.txt" "$ANSWERS/answer1.txt" > /dev/null
-head -1 > "$ANSWERS/answer2.txt"
-tail -1 >> "$ANSWERS/answer2.txt"
+echo "$words" | tee "$DATA/message1.txt" > /dev/null
+head -1 "$DATA/message1.txt" > "$ANSWERS/answer2.txt"
+tail -1 "$DATA/message1.txt" >> "$ANSWERS/answer2.txt"
 
 # question 3 - number of files
 
