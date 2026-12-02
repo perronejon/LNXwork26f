@@ -10,10 +10,11 @@ touch "$ANSWERS/answer{1..5}.txt"
 
 # question 1 - word in file
 
-awk 'length($1) <= 6' /usr/share/dict/words | \
+word=$(awk 'length($1) <= 6' /usr/share/dict/words | \
 	grep -v "'" | \
-	shuf -n 1 | \
-	tee "$DATA/message.txt" "$ANSWERS/answer1.txt"
+	shuf -n 1)
+
+printf "%s" "$word" | tee "$DATA/message.txt" "$ANSWERS/answer1.txt"
 
 
 # question 2 - number of files
@@ -22,7 +23,7 @@ mkdir -p "$DATA/logs"
 
 N=$((RANDOM % 20 + 10))
 
-for i in $(seq $i $N)
+for i in $(seq 1 $N)
 do
 	touch "$DATA/logs/item$i.log"
 done
